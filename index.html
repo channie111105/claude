@@ -1,351 +1,588 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bảng Giá & Quy Định Nâng Cấp Claude AI</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        claude: {
-                            DEFAULT: '#D97757',
-                            dark: '#C06040',
-                            light: '#FDF4F1',
-                            border: '#F5D0C3'
-                        },
-                        navy: '#0F172A'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #F1F5F9;
-            color: #0F172A;
-            -webkit-tap-highlight-color: transparent;
-        }
-        /* Hiệu ứng mượt mà cho thông báo toast */
-        @keyframes slideUp {
-            from { transform: translate(-50%, 100%); opacity: 0; }
-            to { transform: translate(-50%, 0); opacity: 1; }
-        }
-        .toast-show {
-            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bảng Giá & Quy Định Nâng Cấp Claude AI</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --primary: #D97757;
+      --primary-dark: #B85A3A;
+      --primary-light: #FDF1EC;
+      --text: #1F1E1D;
+      --text-muted: #5C5855;
+      --border: #EAE4DC;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-text: #B91C1C;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FDE68A;
+      --warn-text: #92400E;
+      --success-bg: #ECFDF5;
+      --success-border: #A7F3D0;
+      --success-text: #065F46;
+      --info-bg: #EFF6FF;
+      --info-border: #BFDBFE;
+      --info-text: #1E40AF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px 14px 44px;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      background: linear-gradient(135deg, #2A2522 0%, #181513 100%);
+      color: #FFFFFF;
+      padding: 24px 18px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 119, 87, 0.22);
+      color: #F4A286;
+      border: 1px solid rgba(217, 119, 87, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      color: #D1CBC5;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title .icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* Pricing Grid */
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .price-box {
+      background: var(--primary-light);
+      border: 1.5px solid rgba(217, 119, 87, 0.35);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .price-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .price-amount {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .price-bh {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Alert boxes */
+    .alert {
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 13.8px;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .alert-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .alert strong {
+      font-weight: 700;
+    }
+
+    /* Lists */
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14.3px;
+      color: var(--text);
+    }
+
+    ul.clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      top: 0;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    /* Steps for OTP */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Sub-cards inside Billing */
+    .branch-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .branch-box {
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 13.8px;
+    }
+
+    .branch-ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: #064E3B;
+    }
+
+    .branch-retry {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #78350F;
+    }
+
+    /* Highlight pill */
+    .pill {
+      display: inline-block;
+      background: #EFECE6;
+      color: var(--text);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    /* Actions */
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(217, 119, 87, 0.3);
+    }
+
+    .btn-primary.confirmed {
+      background: #059669;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1F1E1D;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transition: all 0.28s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-claude/20 selection:text-claude-dark">
-
-    <!-- Khung chứa Mobile-first (Max 480px căn giữa trên màn hình lớn, tràn viền trên điện thoại) -->
-    <div class="min-h-screen max-w-[480px] mx-auto bg-[#F8FAFC] shadow-xl sm:my-4 sm:rounded-3xl sm:border sm:border-slate-200 overflow-hidden flex flex-col">
-        
-        <!-- HEADER -->
-        <header class="bg-gradient-to-br from-navy via-slate-900 to-slate-800 text-white px-5 pt-7 pb-8 relative overflow-hidden">
-            <!-- Họa tiết trang trí nền nhẹ -->
-            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-claude/20 blur-2xl pointer-events-none"></div>
-            <div class="absolute -left-8 -bottom-10 w-32 h-32 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
-
-            <div class="relative z-10">
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-claude/20 border border-claude/40 text-claude-light text-xs font-semibold mb-3">
-                    <span class="w-2 h-2 rounded-full bg-claude animate-pulse"></span>
-                    CẬP NHẬT CHÍNH SÁCH MỚI NHẤT
-                </div>
-                <h1 class="font-display text-2xl font-extrabold tracking-tight leading-snug text-white">
-                    BẢNG GIÁ & QUY ĐỊNH NÂNG CẤP CLAUDE
-                </h1>
-                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                    Vui lòng đọc kỹ thông tin gói cước, quy định xác thực & chính sách bảo hành trước khi nâng cấp.
-                </p>
-            </div>
-        </header>
-
-        <!-- NỘI DUNG CHÍNH (DANH SÁCH CÁC THẺ) -->
-        <main class="px-4 -mt-4 pb-8 space-y-4 relative z-20 flex-1">
-
-            <!-- SECTION 1: BẢNG GIÁ & BẢO HÀNH GÓI -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-                <div class="flex items-center gap-2 mb-3.5">
-                    <div class="w-8 h-8 rounded-xl bg-claude-light text-claude flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h2 class="font-display font-bold text-base text-navy">1. Bảng Giá & Bảo Hành Gói</h2>
-                </div>
-
-                <!-- 2 Thẻ Gói Cước -->
-                <div class="grid grid-cols-2 gap-3 mb-3.5">
-                    <!-- Gói 1: Claude Pro -->
-                    <div class="rounded-xl border-2 border-slate-200 bg-slate-50/50 p-3.5 flex flex-col justify-between relative hover:border-claude transition-colors">
-                        <div>
-                            <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-slate-200 text-slate-700 rounded-md mb-1.5">
-                                Phổ biến
-                            </span>
-                            <h3 class="font-display font-bold text-base text-navy">Claude Pro</h3>
-                            <div class="mt-2 flex items-baseline gap-1">
-                                <span class="font-display text-2xl font-extrabold text-claude">380k</span>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center gap-1.5 text-xs font-medium text-slate-700">
-                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                            </svg>
-                            <span>BH gói: <strong class="text-navy">15 ngày</strong></span>
-                        </div>
-                    </div>
-
-                    <!-- Gói 2: Claude Max 5x -->
-                    <div class="rounded-xl border-2 border-claude/40 bg-claude-light/40 p-3.5 flex flex-col justify-between relative">
-                        <div>
-                            <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-claude text-white rounded-md mb-1.5">
-                                Dung lượng cao
-                            </span>
-                            <h3 class="font-display font-bold text-base text-navy">Claude Max 5x</h3>
-                            <div class="mt-2 flex items-baseline gap-1">
-                                <span class="font-display text-2xl font-extrabold text-claude">1.500k</span>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-claude/20 flex items-center gap-1.5 text-xs font-medium text-slate-700">
-                            <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                            </svg>
-                            <span>BH gói: <strong class="text-navy">7 ngày</strong></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Box Cảnh Báo Bảo Hành Gói -->
-                <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 flex items-start gap-2.5">
-                    <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-                    </svg>
-                    <p class="text-xs sm:text-[13px] text-amber-950 leading-relaxed">
-                        <strong class="font-bold text-amber-900">Lưu ý quan trọng:</strong> Shop chỉ bảo hành gói cước, <strong class="underline decoration-amber-600 font-bold text-red-700">KHÔNG bảo hành</strong> trường hợp tài khoản email gốc của khách bị die / khóa.
-                    </p>
-                </div>
-            </section>
-
-            <!-- SECTION 2: QUY ĐỊNH XÁC THỰC DANH TÍNH -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path>
-                            </svg>
-                        </div>
-                        <h2 class="font-display font-bold text-base text-navy">2. Quy Định Xác Thực Danh Tính</h2>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-md bg-red-100 text-red-700 text-[11px] font-bold shrink-0">
-                        Bắt buộc đọc
-                    </span>
-                </div>
-
-                <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
-                    <p>
-                        • Hiện tại Claude quét xác thực hầu hết các tài khoản (yêu cầu <strong class="text-navy">quét CCCD + khuôn mặt/FaceID</strong>).
-                    </p>
-                    <p>
-                        • Khi nâng cấp, quý khách <strong class="text-navy">tự thao tác xác thực</strong> trên thiết bị của mình (tỷ lệ thành công rất cao <span class="font-semibold text-emerald-600">98% – 99%</span>).
-                    </p>
-                </div>
-
-                <!-- Box Cảnh Báo Đỏ Miễn Trừ Trách Nhiệm -->
-                <div class="mt-3 rounded-xl bg-red-50 border border-red-200 p-3.5">
-                    <div class="flex items-center gap-1.5 text-red-700 font-bold text-xs uppercase tracking-wide mb-1">
-                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                        </svg>
-                        Quy định miễn trừ trách nhiệm
-                    </div>
-                    <p class="text-xs sm:text-[13px] text-red-950 leading-relaxed">
-                        Trường hợp không qua bước xác thực (do camera mờ, chụp lóa ánh sáng, thao tác sai...) dẫn đến không lên được gói: Shop <strong class="font-bold text-red-700">KHÔNG chịu trách nhiệm và KHÔNG hỗ trợ hoàn/đổi dưới mọi hình thức</strong> (áp dụng cho cả đơn nâng mới và tài khoản bảo hành).
-                    </p>
-                </div>
-            </section>
-
-            <!-- SECTION 3: CHÍNH SÁCH BẢO HÀNH & HOÀN TIỀN MỚI -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-                <div class="flex items-center gap-2 mb-3">
-                    <div class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                        </svg>
-                    </div>
-                    <h2 class="font-display font-bold text-base text-navy">3. Chính Sách Bảo Hành & Hoàn Tiền</h2>
-                </div>
-
-                <ul class="space-y-3 text-sm text-slate-700 leading-relaxed">
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                        <span>
-                            <strong class="text-navy">Đổi tài khoản / gói:</strong> Vẫn hỗ trợ đổi tài khoản hoặc gói khác khi phát sinh lỗi trong thời gian bảo hành.
-                        </span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                        <span>
-                            <strong class="text-navy">Quy định hoàn tiền (Mới):</strong> Nếu quý khách muốn hoàn tiền thay vì đổi tài khoản, tiền hoàn <strong class="text-claude-dark">CHỈ áp dụng trong 15 ngày đầu</strong> (tính theo số ngày còn lại trong khung 15 ngày, không tính theo 30 ngày như trước).
-                        </span>
-                    </li>
-                    <li class="flex items-start gap-2.5">
-                        <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                        <span>
-                            <strong class="text-navy">Từ ngày thứ 16 trở đi:</strong> Không hỗ trợ hoàn tiền.
-                        </span>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- SECTION 4: BÍ KÍP TRÁNH KHÓA (BAN) TÀI KHOẢN -->
-            <section class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200/80">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2">
-                        <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </div>
-                        <h2 class="font-display font-bold text-base text-navy">4. Bí Kíp Tránh Khóa (Ban) Acc</h2>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0">
-                        An toàn 90%
-                    </span>
-                </div>
-
-                <p class="text-xs text-slate-500 mb-3">
-                    Tuân thủ 5 nguyên tắc sau để hạn chế tối đa việc bị Claude quét khóa tài khoản:
-                </p>
-
-                <ul class="space-y-2.5 text-sm text-slate-700">
-                    <li class="flex items-start gap-2.5 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span>Ưu tiên dùng <strong class="text-navy">mail đã dùng Claude lâu năm</strong> (càng lâu càng tốt, tránh mail vừa tạo xong đã nâng ngay).</span>
-                    </li>
-                    <li class="flex items-start gap-2.5 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span><strong class="text-navy">Không cắm 9router</strong> dưới mọi hình thức.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span><strong class="text-navy">Không bật VPN / Proxy</strong> khi đăng nhập và sử dụng.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span><strong class="text-navy">Không đăng nhập quá nhiều thiết bị</strong> cùng lúc.</span>
-                    </li>
-                    <li class="flex items-start gap-2.5 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
-                        <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                        <span>Tránh sử dụng <strong class="text-navy">ngôn từ thiếu chuẩn mực</strong> hoặc vi phạm chính sách cộng đồng.</span>
-                    </li>
-                </ul>
-            </section>
-
-            <!-- TƯƠNG TÁC CUỐI TRANG -->
-            <section class="pt-2 space-y-2.5">
-                <!-- Nút xác nhận đã đọc -->
-                <button id="btn-confirm" onclick="confirmRead()" class="w-full py-3.5 px-4 rounded-xl bg-claude hover:bg-claude-dark active:scale-[0.98] text-white font-display font-bold text-sm shadow-md shadow-claude/25 transition-all flex items-center justify-center gap-2">
-                    <svg id="icon-confirm" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
-                    </svg>
-                    <span id="text-confirm">Tôi đã đọc & Đồng ý quy định</span>
-                </button>
-
-                <!-- Nút copy xác nhận gửi shop -->
-                <button onclick="copyConfirmation()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-50 active:scale-[0.98] text-navy border border-slate-300 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                    </svg>
-                    <span>Copy tin nhắn xác nhận gửi Shop</span>
-                </button>
-            </section>
-
-        </main>
-
-        <!-- FOOTER -->
-        <footer class="px-4 py-4 bg-slate-100 border-t border-slate-200 text-center text-xs text-slate-500">
-            Cảm ơn quý khách đã tin tưởng & ủng hộ!
-        </footer>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="badge">Cập nhật chính sách mới nhất</div>
+      <h1>BẢNG GIÁ & QUY ĐỊNH NÂNG CẤP CLAUDE AI</h1>
+      <p>Quý khách vui lòng đọc kỹ các quy định & hướng dẫn dưới đây trước khi nâng cấp</p>
     </div>
 
-    <!-- Thông báo nổi (Toast) thay thế alert() -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
-        <div class="bg-navy text-white px-4 py-2.5 rounded-full shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap border border-slate-700">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="toast-msg">Đã sao chép tin nhắn xác nhận!</span>
+    <!-- 1. BẢNG GIÁ -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">💎</span>
+        <span>1. Bảng Giá & Thời Hạn Bảo Hành</span>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-box">
+          <div class="price-name">Claude Pro</div>
+          <div class="price-amount">380.000đ</div>
+          <div class="price-bh">Bảo hành 15 ngày</div>
         </div>
+        <div class="price-box">
+          <div class="price-name">Claude Max 5x</div>
+          <div class="price-amount">1.300.000đ</div>
+          <div class="price-bh">Bảo hành 7 ngày</div>
+        </div>
+      </div>
+
+      <div class="alert alert-danger">
+        ⚠️ <strong>Lưu ý quan trọng:</strong> Shop chỉ bảo hành <strong>gói cước</strong>, <strong>KHÔNG bảo hành</strong> trường hợp bị die / khóa tài khoản mail gốc của khách.
+      </div>
     </div>
 
-    <!-- Textarea ẩn để hỗ trợ copy trên mọi thiết bị/iframe -->
-    <textarea id="copy-buffer" class="sr-only" aria-hidden="true">Mình đã đọc kỹ bảng giá, quy định tự xác thực CCCD/FaceID và chính sách bảo hành mới của shop. Tiến hành nâng cấp giúp mình nhé!</textarea>
+    <!-- 2. HƯỚNG DẪN LẤY CODE 6 SỐ -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">📩</span>
+        <span>2. Hướng Dẫn Lấy Mã Đăng Nhập (Code 6 Số)</span>
+      </div>
 
-    <script>
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            toastMsg.textContent = message;
-            toast.classList.remove('hidden');
-            toast.classList.add('toast-show');
+      <div class="steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            Khi nhận được email từ Claude có nút bấm <span class="pill">Sign in to Claude</span>, quý khách bấm vào nút đó.<br>
+            <span style="color: var(--text-muted); font-size: 13px;">(Nếu không thấy trong Hộp thư đến, hãy kiểm tra mục <strong>Tất cả thư / Spam</strong> hoặc tìm từ khóa <strong>"claude"</strong>).</span>
+          </div>
+        </div>
 
-            clearTimeout(window.toastTimer);
-            window.toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('toast-show');
-            }, 3000);
-        }
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            Copy dãy <strong>mã xác nhận gồm 6 chữ số</strong> hiện ra trên màn hình và gửi ngay cho Shop.
+          </div>
+        </div>
 
-        function confirmRead() {
-            const btn = document.getElementById('btn-confirm');
-            const text = document.getElementById('text-confirm');
-            
-            btn.classList.remove('bg-claude', 'hover:bg-claude-dark', 'shadow-claude/25');
-            btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700', 'shadow-emerald-600/25');
-            text.textContent = 'Đã xác nhận đồng ý quy định ✓';
-            
-            showToast('Cảm ơn bạn đã xác nhận quy định!');
-        }
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Nếu bấm vào nút nhưng không ra code</strong> mà nhảy thẳng vào app Claude: Quý khách vui lòng <strong>đăng xuất (Log out) khỏi app Claude</strong> trước, sau đó quay lại mail bấm nút lấy code lại.
+          </div>
+        </div>
+      </div>
 
-        function copyConfirmation() {
-            const copyText = document.getElementById('copy-buffer');
-            copyText.classList.remove('sr-only');
-            copyText.select();
-            copyText.setSelectionRange(0, 99999);
-            
-            try {
-                document.execCommand('copy');
-                showToast('Đã copy câu xác nhận! Hãy dán gửi cho Shop.');
-            } catch (err) {
-                showToast('Không thể tự động copy, vui lòng thử lại.');
-            }
-            
-            copyText.classList.add('sr-only');
-            window.getSelection().removeAllRanges();
-        }
-    </script>
+      <div class="alert alert-info">
+        🔁 <strong>Lưu ý:</strong> Quý khách vui lòng thao tác gửi code liên tục mỗi khi có mail về cho đến khi Shop nhắn báo <strong>"Done"</strong>.
+      </div>
+    </div>
+
+    <!-- 3. XÁC THỰC DANH TÍNH & KIỂM TRA BILLING -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">🪪</span>
+        <span>3. Xác Thực Danh Tính & Kiểm Tra Sau Nâng</span>
+      </div>
+
+      <ul class="clean-list">
+        <li>
+          Hiện nay hầu hết các tài khoản Claude đều yêu cầu xác thực danh tính (<strong>quét CCCD + khuôn mặt / FaceID</strong>). Khi nâng cấp, quý khách vui lòng <strong>tự thao tác xác thực</strong> (tỷ lệ qua lên tới <strong>98% – 99%</strong>, chỉ 1–2% trượt do camera mờ hoặc chụp bị lóa).
+        </li>
+      </ul>
+
+      <div class="alert alert-danger">
+        🚫 <strong>Quy định trách nhiệm xác thực:</strong><br>
+        • Nâng được thì quý khách sử dụng; trường hợp <strong>không qua bước xác thực</strong> (do camera mờ, chụp lóa, thao tác sai...) dẫn đến không lên được gói: Shop <strong>không chịu trách nhiệm và không hỗ trợ dưới mọi hình thức</strong>.<br>
+        • Quy định này <strong>áp dụng cho cả tài khoản bảo hành</strong> nếu không xác thực được.
+      </div>
+
+      <div style="margin-top: 14px; font-weight: 700; font-size: 14.5px; color: var(--text);">
+        ⏱️ Kiểm tra sau khi xác thực xong:
+      </div>
+      <p style="font-size: 13.8px; color: var(--text-muted); margin-top: 4px;">
+        Thông thường xác thực xong hệ thống sẽ <strong>tự động lên gói</strong>. Nếu sau <strong>15 phút</strong> vẫn chưa thấy lên gói, quý khách vào mục <span class="pill">Billing</span> kiểm tra xem còn dòng yêu cầu xác thực không:
+      </p>
+
+      <div class="branch-grid">
+        <div class="branch-box branch-ok">
+          ✅ <strong>Trường hợp 1 — KHÔNG còn dòng xác thực:</strong><br>
+          Quý khách nhắn tin báo ngay cho Shop để Shop hỗ trợ load lại gói.
+        </div>
+        <div class="branch-box branch-retry">
+          ⏳ <strong>Trường hợp 2 — VẪN CÒN dòng xác thực:</strong><br>
+          Đợi khoảng <strong>vài tiếng sau</strong> rồi thực hiện xác thực lại 1 lần nữa. <em>(Shop chỉ load lại gói cho các tài khoản đã xác thực xong và mục Billing không còn hiện yêu cầu xác thực).</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CHÍNH SÁCH BẢO HÀNH & HOÀN TIỀN -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">📢</span>
+        <span>4. Chính Sách Bảo Hành & Hoàn Tiền Mới</span>
+      </div>
+
+      <ul class="clean-list">
+        <li>
+          <strong>Hỗ trợ đổi tài khoản/gói:</strong> Vẫn hỗ trợ đổi bình thường khi tài khoản phát sinh lỗi trong thời gian bảo hành.
+        </li>
+        <li>
+          <strong>Trường hợp khách muốn hoàn tiền thay vì đổi:</strong> Tiền hoàn sẽ chỉ được tính trong <strong>15 ngày đầu</strong> (không tính theo 30 ngày như trước).
+        </li>
+        <li>
+          <strong>Cách tính tiền hoàn:</strong> Tính theo <strong>số ngày còn lại</strong> trong 15 ngày đầu. Từ <strong>ngày thứ 16 trở đi sẽ không còn hỗ trợ hoàn tiền</strong>.
+        </li>
+      </ul>
+    </div>
+
+    <!-- 5. BÍ KÍP TRÁNH BAN -->
+    <div class="card">
+      <div class="card-title">
+        <span class="icon">🛡️</span>
+        <span>5. Lưu Ý Hạn Chế Khóa (Ban) Tài Khoản tới 90%</span>
+      </div>
+
+      <ul class="clean-list">
+        <li>
+          <strong>Ưu tiên mail cũ:</strong> Dùng email đã sử dụng Claude lâu năm (càng lâu càng tốt). Hạn chế tối đa việc dùng mail vừa mới lập xong nâng gói ngay vì tỷ lệ bị quét ban rất cao.
+        </li>
+        <li>
+          <strong>Không cắm 9router</strong> dưới mọi hình thức.
+        </li>
+        <li>
+          <strong>Không bật VPN / Proxy</strong> trong quá trình sử dụng.
+        </li>
+        <li>
+          <strong>Không đăng nhập quá nhiều thiết bị</strong> cùng lúc.
+        </li>
+        <li>
+          <strong>Tránh ngôn từ thiếu chuẩn mực</strong> hoặc nội dung vi phạm chính sách của Claude.
+        </li>
+      </ul>
+
+      <div class="alert alert-success">
+        ✨ Tuân thủ đầy đủ 5 lưu ý trên giúp tài khoản an toàn, hạn chế rủi ro bị khóa lên tới <strong>90%</strong>.
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+      <button id="confirmBtn" class="btn btn-primary" onclick="confirmRead()">
+        <span>✅ Tôi đã đọc & Đồng ý toàn bộ quy định</span>
+      </button>
+      <button class="btn btn-secondary" onclick="copyConfirmText()">
+        <span>📋 Copy tin nhắn xác nhận gửi Shop</span>
+      </button>
+    </div>
+
+    <div class="footer-note">
+      Cảm ơn quý khách đã tin tưởng và ủng hộ!
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Đã sao chép tin nhắn xác nhận!</div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function confirmRead() {
+      const btn = document.getElementById("confirmBtn");
+      btn.classList.add("confirmed");
+      btn.innerHTML = "<span>🎉 Đã xác nhận! Bạn có thể nhắn tin cho Shop</span>";
+      showToast("Đã xác nhận đồng ý quy định!");
+    }
+
+    function copyConfirmText() {
+      const text = "Mình đã đọc kỹ bảng giá, hướng dẫn lấy code/xác thực và đồng ý toàn bộ quy định bảo hành Claude của shop nhé!";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("Đã copy! Dán gửi qua tin nhắn cho Shop nhé");
+        }).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã copy! Dán gửi qua tin nhắn cho Shop nhé");
+      } catch (e) {
+        showToast("Không thể tự copy, bạn vui lòng nhắn xác nhận giúp Shop!");
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
 </body>
 </html>
